@@ -1,0 +1,6 @@
+admin,Admin123!,1,Site Administrator,admin@una.edu
+kenya,Kenya2025!,0,Kenya Lopez,klopez@una.edu
+audrey,Audrey2025!,1,Audrey Richards,arichards@una.edu
+divine,Divine2025!,0,Divine Goshea,dgoshea@una.edu
+ryan,Ryan2025!,0,Ryan McDonald,rmcdonald@una.edu
+blake,Blake2025!,0,Blake Willis,bwillis@una.edu

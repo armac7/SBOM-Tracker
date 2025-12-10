@@ -1,0 +1,35 @@
+Date,Time,Attendees,About (FULL SBOM TEAM MEETING) 
+10/04/2025,10:00-10:30am,"Blake W, Kenya, Ryan",Informal Meeting
+10/06/2025,1:40-2:30pm,"Josh, Dakota, Divine, Kenya, Audrey, Blake W",Requirements Meeting with Dr. Jerkins
+10/06/2025,2:30-4:30pm,"Dakota, Divine, Kenya, Audrey, Blake W, Ryan",Debrief after requirements meeting
+10/20/2025,2:10-3:07pm,"Blake W, Blake C, Ryan, Audrey, Divine, Dakota, Kenya","Looking over SRS. Covering SEI Cert, PR, Pull Requests, etc."
+11/6/2025,1:45-2:45,"Blake C, Kenya, Divine, Josh, Dakota, Audrey",Working on SDD
+11/07/2025,1:40-2:30pm,"Kenya, Josh, Blake W, Blake C, Audrey, Kenya",Looking over SDD and other general questions about the project
+11/10/2025,2:00-4:30pm,"Blake W, Blake C, Kenya, Ryan, Divine, Josh, Dakota, Audrey",(UI Team left at 3:10) Finalizing model
+11/14/2025,8:00am - 9:00am,"Kenya, Dakota, Audrey, Josh, Divine ",Finalized design document 
+11/17/2025,2:00:00 PM-3:40pm,"Audrey, Kenya, Ryan, Divine, Dakota, Blake W",Discussed how view and model will connect. Model team worked on .cpps and view team discussed project dashboard
+12/1/2025,2:00:00 PM-4:30PM,"Audrey, Kenya, Ryan, Divine, Dakota, Josh",Pushed model files to main. View team worked on integration
+12/2/2025,2:30 PM - 3:30PM,"Audrey, Divine, Dakota, Blake C, Kenya",integration testing
+12/3/2025,1:30PM -3PM,"Audrey, Dakota, Blake C, Josh, Kenya, Blake W, Divine",integration testing
+12/8/2025,2pm-6pm,"Audrey, Divine, Josh, Dakota, Blake C, Kenya","final merges, presentation, and demo"
+,,,
+,,,
+,,,
+,,,
+Date,Time ,Attendees,About (View Team Meeting) 
+11/10/2025,11:00am-12:00pm,"Blake W, Blake C, Kenya, Josh",Deciding who does what on the UI
+11/14/2025,11:10am-12:45pm,"Blake W, Kenya",Design Document UI Finalizing
+11/20/2025,1:30 - 2pm,"Blake W, Kenya",Discussing work that needed to be split and approach 
+11/21/2025,10am - 11am ,"Kenya, Blake C, Josh ",Discussed what work we would each work on for screens and had layout
+,,,
+,,,
+,,,
+,,,
+Date,Time ,Attendees,About (Model Team Meeting) 
+11/6/2025,2:45-4:30,"Divine, Dakota, Audrey",Discussed the logic of the Model components
+11/7/2025,2:00pm - 5:30pm,"Divine, Dakota, Audrey, Ryan",Began writing .h files and updated pseudocode for design document
+11/15/2025,10:30am-1:00pm,"Ryan, Audrey","Worked on admin.h, user.h, admin.cpp, user.cpp"
+11/17/2025,1:15pm-2:00pm,"Divine, Audrey",communicate about merging files to main
+11/19/2025,8:30-8:40am,"Audrey, Divine",Solve concurrency issue
+11/19/2025,4:30-4:50pm,"Audrey, Divine, Dakota, Ryan",Discuss integration testing and allign subteams
+12/4/2025,4pm-8pm,"Audrey, Divine","Model unit testing, integration testing, testing documentation, and software user manual"

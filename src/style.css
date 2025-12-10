@@ -1,0 +1,84 @@
+/*
+ * Name: Kenya Lopez
+ * Date: 12/03/2025
+ * File: style.css
+ * Description:
+ *   Provides global styling for the SBOM Management System. Defines shared
+ *   layout, typography, card components, form inputs, buttons, and table
+ *   formatting used throughout the application views. Ensures a consistent,
+ *   modern UI across login, dashboard, admin, and SBOM management screens.
+ */
+
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eef1f7;
+    margin: 0;
+    padding: 0;
+}
+
+.card-container {
+    background: #ffffff;
+    padding: 30px;
+    min-width: 420px;
+    max-width: 600px;
+    margin: 60px auto;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    text-align: center;
+}
+
+.card-container h2,
+.card-container h3 {
+    color: #2a2d34;
+    margin-bottom: 20px;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 90% !important;
+    padding: 10px;
+    margin: 8px;
+    border-radius: 8px;
+    border: 1px solid #c9cdd3;
+    background: #fafbfc;
+}
+
+button {
+    padding: 10px 14px;
+    margin: 6px;
+    border-radius: 8px;
+    border: none;
+    background: #4a73ff;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3656d6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th {
+    background: #4a73ff;
+    color: white;
+    padding: 10px;
+    font-size: 14px;
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid #d4d7de;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background: #f7f8fa;
+}
+

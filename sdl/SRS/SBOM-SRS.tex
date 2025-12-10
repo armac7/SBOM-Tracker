@@ -1,0 +1,355 @@
+% CS 455, FA'25 Software Requirements Document template
+% Compile with XeLaTeX or PDFLaTeX
+%
+% Software requirements template based on the template from
+% https://tex.stackexchange.com/questions/42602/software-requirements-specification-with-latex
+%
+\documentclass[letterpaper,12pt,oneside,listof=totoc]{scrreprt}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{underscore}
+\usepackage[bookmarks=true]{hyperref}
+\usepackage{enumitem}
+\hypersetup{
+    bookmarks=false,                                % show bookmarks bar
+    pdftitle={Software Requirements Specification}, % title
+%    pdfauthor={Yiannis Lazarides},                  % author
+%    pdfsubject={TeX and LaTeX},                     % subject of the document
+%    pdfkeywords={TeX, LaTeX, graphics, images},     % list of keywords
+    colorlinks=true,                                % false: boxed links; true: colored links
+    linkcolor=blue,                                 % color of internal links
+    citecolor=black,                                % color of links to bibliography
+    filecolor=black,                                % color of file links
+    urlcolor=black,                                % color of external links
+    linktoc=page                                    % only page is linked
+}%
+\def\myversion{1.0 }
+
+\date{\today}
+\author{} % suppress warning, do not fill this in
+\begin{document}
+
+% we don't use \maketitle because we overide the default title page here
+\begin{titlepage}
+\flushright
+\rule{\textwidth}{5pt}\vskip1cm
+\Huge{SOFTWARE REQUIREMENTS SPECIFICATION}\\
+\vspace{1.5cm}
+for\\
+\vspace{1.5cm}
+Software Bill of Materials Management System\\                      %%% UPDATE THE TITLE PAGE TEXT
+\vspace{1.5cm}
+\LARGE{Release 1.0\\}
+\vspace{1.5cm}
+\LARGE{Version \myversion approved\\}
+\vspace{1.5cm}
+\footnotesize {Prepared by Ryan McDonald, Blake Willis, Kenya Lopez, Audrey Richards, Divine Goshea, Dakota Howard, Josh Bowerman, and Blake Carter\\}
+\vfill
+\rule{\textwidth}{5pt}
+\end{titlepage}
+
+\tableofcontents
+% this will be automatically created from chapters, sections, and subsections
+
+% \listoffigures
+% this will be automatically created from the figure environment
+
+% \listoftables
+% this will be automatically created from the table environment
+
+\chapter*{Revision History}
+% Update this table for each approved baselined revision of the requirements
+% Add the new content followed by a \hline
+
+\begin{tabular}{| c | p{0.60\textwidth} | p{0.30\textwidth} |}
+\hline
+Date     & Description   & Revised by \\
+\hline
+\end{tabular}
+
+
+\chapter{INTRODUCTION}
+
+\section{Purpose} 
+% purpose of this document
+The purpose of the Software Bill of Materials (SBOMs) Management System is to provide an automated way to manage SBOMs for software projects. This helps identify libraries used and their dependencies in a software project. The SBOM tracks information relevant for various software projects, such as the version numbers, libraries and dependencies, potential vulnerabilities, and more (described in later sections). All of this is listed to assist the development team in maintaining an up-to-date record of third-party components utilized within a given software project. \\
+
+This Software Requirements Specification (SRS) document defines the functional and non-functional requirements of the SBOM Management System as agreed upon by the project stakeholders, including Dr. James Jerkins, William Ryan McDonald, Blake Willis, Kenya Lopez, Audrey Richards, Divine Goshea, Dakota Howard, Josh Bowerman, and Blake Carter.
+
+\section{Document Conventions}
+Throughout this document, the term "shall" indicates a mandatory requirement that must be implemented in the final product, "should" refers to a suggested feature but is not a required one, and "may" refers to an optional feature that could be implemented in future releases.
+% how to read this document
+% for example "the follwing conforms to IEEE Standards Style Manual"
+% or "conforms to RFC 2199"
+% which define "shall" "should" "may" and typographic conventions
+
+\section{Acronyms and Definitions}
+% list of acronyms used in this document that the typical reader won't know
+\begin{center}
+\begin{tabular}{|l|p{10cm}|}
+\hline
+\textbf{Term} & \textbf{Definition} \\ \hline
+SBOM & Software Bill of Materials — a formal record containing details and relationships of various components used in building software. \\ \hline
+SRS & Software Requirements Specification — Comprehensive description of a software system to be developed (i.e. this document). \\ \hline
+Component & An individual software element or dependency included in the SBOM. \\ \hline
+License & The legal terms under which a component can be used or distributed. \\ \hline
+Vulnerability & A known weakness in a software component that could be exploited by an attacker. \\ \hline
+CS & Computer Science. \\ \hline
+UNA & University of North Alabama. \\ \hline
+CSV & Comma-Separated Values - A file format used for storing tabular data where values in each row are separated by commas. \\ \hline
+
+\end{tabular}
+\end{center}
+
+\section{Project Scope}
+The purpose of the Software Bill of Materials tracking system is to help users create, maintain, manage, and export software bills of materials for projects. The application will allow users to create projects, add or remove SBOM entries, search dependencies, and export project data via CSV files, alongside an admin user to add and remove users. Each project will include an ID, name, description, owner, contact information, and a list of dependencies with version, source, and license details. Moreover, the system requires user authentication, logs all changes, and runs on the UNA CS server using C++ and the Web ToolKit framework.
+% brief, high level description of the software and
+% what is in scope and what is out of scope for the project
+
+
+\chapter{OVERALL DESCRIPTION}
+
+\section{Product Perspective}
+% background information about the software system to be built
+% what high level problem does it solve and why
+The Software Bill of Materials (SBOM) Tracking System is a new web-based 
+application developed in C++ using the Witty framework. It provides a 
+centralized web application for managing SBOMs across multiple software projects. 
+The system allows authenticated users to create, edit, and delete SBOM 
+records, helping teams maintain accurate information about project 
+dependencies, licenses, and component origins. \\ \\
+The system will run on the university's CS server. It supports multiple users 
+with equal functionality, except for an administrator responsible for managing 
+user accounts. The SBOM Tracking System does not replace an existing tool but 
+introduces a structured approach to tracking software materials and exporting 
+them for reporting or compliance purposes. 
+
+\section{Product Features}
+% a detailed list describing software features, NOT CODE
+% may include example screens and reports to illustrate requirements
+% may include activity or other UML diagrams
+% these should be concise, unambiguous and easily testable/verifiable
+\begin{enumerate}
+    \item User Authentication and Authorization 
+\begin{enumerate}
+\item[AA1]The system shall require users to log in with a valid username and password.
+\item[AA2]The system shall include at least one administrator account capable of creating and deleting user accounts.
+\item[AA3]All other users shall have equal functionality within the system, including the ability to:
+    \begin{enumerate}
+        \item[AA3.1] Create, view, edit, and delete SBOM projects.
+        \item[AA3.2] Add, modify, and remove SBOM components within a project.
+        \item[AA3.3] Search for dependencies by name or version.
+        \item[AA3.4] Export project SBOM data in CSV format.
+    \end{enumerate}
+\end{enumerate}
+
+    \item Project management
+\begin{enumerate}
+    \item[PM1] The system shall allow users to create, view, edit, and delete projects.
+    \item[PM2] Each project shall include the following identifying information:
+    \begin{enumerate}
+        \item[PM2.1] A unique project identifier (ID).
+        \item[PM2.2] Project title.
+        \item[PM2.3] Detailed project description.
+        \item[PM2.4] Project owner's full name and contact email.
+    \end{enumerate}
+    \item[PM3] The system shall allow a user to track SBOMs for multiple software projects.
+\end{enumerate}
+
+    \item SBOM Management 
+\begin{enumerate}
+\item[SM1] The system shall allow users to add, view, edit, and delete SBOM entries within a project.
+\item[SM2] Each SBOM entry shall include the following data fields:
+\begin{enumerate}
+    \item[SM2.1] Component name.
+    \item[SM2.2] Version number.
+    \item[SM2.3] License type.
+    \item[SM2.4] Source or origin of component.
+    \item[SM2.5] Component description.
+\end{enumerate}
+\item[SM3] The system shall record user actions related to SBOM additions, edits, and deletions in a log.
+\begin{enumerate}
+    \item[SM3.1] The log shall store the user ID, timestamp, action type, and affected SBOM entry.
+    \item[SM3.2] The log shall be viewable only by administrators.
+\end{enumerate}
+\end{enumerate}
+
+\item{Dependency Tracking}
+    \begin{enumerate}
+        \item[DT1] The system shall allow users to view SBOM details, including each componentâ€™s name, version number, license type, source, and dependency relationship.
+    \end{enumerate}
+
+    \item{Data Export}
+    \begin{enumerate}
+        \item[DE1] The system shall allow users to export an individual project's SBOM data in CSV format.
+        \item[DE2] The exported CSV shall include project-level data (ID, title, description, contact) followed by associated SBOM entries (dependency, version, license, and origin).
+    \end{enumerate}
+
+    \item{User Activity Tracking}
+    \begin{enumerate}
+        \item[UA1] The system shall record the date, time, and user ID (username) for all create, update, and delete operations.
+        \item[UA2] These activity logs shall be accessible only to the administrators.
+    \end{enumerate}
+
+    \item {User Interface}
+    \begin{enumerate}
+        \item[UI1] The system shall provide a web-based interface accessible through a modern web browser.
+        \item[UI2] The interface shall be implemented using the Witty framework for C++.
+        \item[UI3] The interface shall provide clearly labeled menus and buttons for creating, editing, deleting, searching, and exporting SBOMs. 
+    \begin{enumerate}
+        \item[UI3.1] Buttons shall provide visual feedback when clicked and display confirmation or error messages as appropriate.
+        \item[UI3.2] Menus and buttons shall be organized logically to reflect the workflow of project and SBOM management.
+        \item[UI3.3] The interface shall comply with W3C accessibility standards to ensure usability for all users.
+        \item[UI3.4] All interactive elements shall include labels describing their function.
+    \end{enumerate}
+    \end{enumerate}
+\end{enumerate}
+
+\section{Operating Environment}
+% who are the users?
+% how will they use the system?
+% may include use cases and usage scenarios
+The SBOM Tracking System will operate on the university's CS server and be accessed through a modern web browser. The system supports two user roles: the administrator and the standard user. The administrator is responsible for managing user accounts, while standard users can create, view, edit, delete, and export SBOM records. All users authenticate with a username and password to access the system. Common actions include creating new projects, updating SBOM details, searching dependencies, and exporting reports. The administrator additionally handles user management. 
+
+\section{Design and Implementation Constraints}
+% restrictions on the software system design or implementation
+% client/server?
+% multiuser?
+% programming language?
+% specific libraries or technology?
+% diskspace required? has run on school server
+% RAM required?
+% ??? other ???
+The system will be implemented as a networked client/server application, allowing multiple users to access and interact with the system simultaneously. 
+A standard username and password combination will be used to ensure proper authentication of users and access control. 
+
+The system shall be written in the C++ programming language. Developers will utilize the Webtoolkit for interface elements such as drop-down menus, buttons, and forms. 
+The system will have a project record for each SBOM, which will include the project ID, title, and the contact person for the project with their name and email address. Each SBOM record shall be structured to include an itemized list of software components. User account information will consist of a username, which will be an email address, and a password. The password will follow best practices, requiring a minimum length of at least 8â€“12 characters, a mix of uppercase and lowercase letters, numbers, and symbols, and it cannot be the same as the username or email.
+
+All system functionality shall be testable and verifiable against the stated requirements, where the language in these requirements shall conform to IEEE standards using "shall" for mandatory, "should" for recommended, and "may" for optional behaviors.  
+
+\chapter{NONFUNCTIONAL REQUIREMENTS}
+
+\section{Performance Requirements}
+
+These are the performance requirements:
+
+\begin{itemize}
+    \item \textbf{User Authentication:} Authentication operations (login and session validation) shall complete within \textbf{200 milliseconds} under normal network conditions.
+    \item \textbf{Project Management Operations:} The creation, update, or deletion of SBOM projects shall complete within \textbf{1 second} of user submission.
+    \item \textbf{CSV Generation:} Generation of an SBOM CSV file on the backend shall complete within \textbf{3 seconds} for projects containing up to \textbf{5,000 components}. For larger projects, performance shall scale appropriately with a maximum delay of \textbf{1 second per additional 1,000 components}.
+    \item \textbf{Concurrent Users:} The system shall support up to \textbf{50 concurrent users} without a reduction in targeted response times.
+    \item \textbf{Resource Utilization:} The service that handles the creation, changing, saving, and exporting of CSV files should run smoothly with latency under 200ms on the CS server.
+\end{itemize}
+
+\vspace{0.5cm}
+
+\section{Safety Requirements}
+
+The SBOM Tracker shall implement safety mechanisms to prevent data loss, unauthorized access, and unsafe operations that could compromise user information or the SBOM tracker system. These are the safety requirements:
+
+\begin{itemize}
+    \item \textbf{User Authentication and Access Control:} All users must authenticate before accessing any functionality. Each user shall only have access to their own SBOM projects. Users shall not have access to other users' data
+    \item \textbf{Administrative Access:} The system shall support at least one administrative-level account responsible for creating, verifying, and managing user accounts. Administrative credentials must be protected with a sufficient password.
+    \item \textbf{Data Protection:} All sensitive or proprietary data shall be transmitted and stored securely using encryption and access control. 
+    \item \textbf{Input Validation and Sanitization:} All user inputs shall be validated and sanitized to prevent injection attacks, buffer overflows, and other unsafe operations. 
+    \item \textbf{Error Handling:} The system shall handle runtime and validation errors gracefully and not expose system architecture or information. This means that the server shall handle unexpected behavior, inputs and errors without crashing or going down.
+    \item \textbf{Compliance:} The SBOM Tracker shall adhere to the SEI CERT C++ Coding Standard for secure software development.
+    \item \textbf{Prevention of Unsafe Actions:} Users shall be prevented from submitting incomplete or invalid project details (Missing ID, version, or license information). The system shall alert the user and disallow submission until valid data is provided.
+\end{itemize}
+
+\section{Security Requirements}
+
+\begin{enumerate}
+    \item Shall authenticate users through the use of a username/password interface.
+    \item Shall create at least one administrator user.
+    \item The administrator shall be given privilege to create and remove users.
+    \item All users shall have the following privileges:
+    \begin{enumerate}[label*=\arabic*.]
+        \item Create a new SBOM for a project
+        \begin{enumerate}[label*=\alph*.]
+            \item Add information to new project's bill of materials.
+            \item Remove information from new project's bill of materials.
+            \item Edit information within a new project's bill of materials.
+        \end{enumerate}
+        \item Edit an existing SBOM for a project
+        \begin{enumerate}[label*=\alph*.]
+            \item Add information to existing project's bill of materials.
+            \item Remove information from existing project's bill of materials.
+            \item Edit information within an existing project's bill of materials.
+        \end{enumerate}
+    \end{enumerate}
+\end{enumerate}
+
+\section{Software Quality Attributes}
+
+Prioritize ease of use and provide an enjoyable user experience using Nielsen and Molich's 10 User Interface Design Guidelines: \cite{nngroup10usabilityheuristics}
+\begin{enumerate}
+    \item View of system status: User interface shall have clearly labeled buttons for respective functionality.
+    \item User control and freedom: User interface, more specifically editing of files, shall have undo and redo previous actions to reduce frustration if information is typed in wrong.
+    \item Help users recognize, diagnose, and recover from errors: User interface, more specifically in the event of an error, shall display user friendly language instead of technical jargon to reduce cognitive stress on the user.
+    \item Aesthetic and minimalist design: User interface shall keep all unnecessary information that is not relevant to user's current tasks hidden, such as in a separate page.
+\end{enumerate}
+
+\chapter{STANDARDS AND REFERENCES}
+
+\section{Applicable Standards}
+% relevant standards, NIST? ISO? IEEE? RFC?
+This section defines the mandatory standards that the Software Bill of Materials (SBOM) Management System must conform to, with a focus on security for privileged data and the required SBOM data formats.
+
+\begin{center}
+\begin{tabular}{|p{2.5cm}|p{4cm}|p{7.5cm}|}
+\hline
+\textbf{Body} & \textbf{Standard Name} & \textbf{Relevance and Specific Application} \\
+\hline
+\hline
+
+
+NIST & NIST SP 800-53 (Rev. 5) \cite{nist53} & \textbf{Security Controls:} Governs high-level security and privacy controls, specifically for: \newline \textbf{Admin/User Record Contents:} Data protection and access control (AC) for PII. \newline \textbf{Credential Recovery:} Access and Audit Controls (AU, AC) for password reset procedures.  \\
+\hline
+
+
+NIST & NIST SP 800-63B \cite{nist63b} & \textbf{Digital Identity Guidelines:} Mandatory protocols for managing user identities. Directly governs the secure implementation of the \textbf{Admin and User Credential Recovery} mechanisms (e.g., authentication, assurance levels). \\
+\hline
+
+
+The Linux Foundation & SPDX Specification (v3.01) \cite{spdx} & \textbf{SBOM Data Format:} Defines the essential fields and format for compliant SBOM data. Mandated for all SBOM Entry Data Projects to ensure the minimum required fields are captured. \\
+\hline
+
+
+OWASP & CycloneDX Specification (v1.4+) \cite{cyclonedx} & \textbf{SBOM Data Format:} Defines an alternative or complementary data format, ensuring the system can ingest and export the necessary structured data required. \\
+\hline
+
+IETF & RFC 4180 \cite{rfc4180} & \textbf{CSV Data Format: } Provides guidelines for formatting comma seperated data in CSV files \\
+\hline
+\end{tabular}
+\end{center}
+
+\section{References}
+% list any external documents cited in this document
+This section lists documents that provide the detailed implementation guidance and source material for the standards applied in Section 4.1.
+
+
+\bibliographystyle{plain}
+\bibliography{references}
+%
+%\renewcommand{\bibname}{}
+%\begin{thebibliography}{9}
+%\bibitem{cyclonedx}
+%CycloneDX Project. \textit{CycloneDX Specification, Version 1.4}.  
+%Available at: \url{https://cyclonedx.org/specification/}
+%\bibitem{rfc4180}
+%IETF. \textit{RFC 4180: Common Format and MIME Type for CSV Files}.  
+%Available at: \url{https://tools.ietf.org/html/rfc4180}
+%\bibitem{nist63b}
+%NIST. \textit{SP 800-63B: Authentication and Authenticator Management}.  
+%Available at: \url{https://pages.nist.gov/800-63-4/sp800-63b.html}
+%\bibitem{nist53}
+%NIST. \textit{SP 800-53 (Rev. 5): Security and Privacy Controls for Information %Systems and Organizations}.  
+%Available at: \url{https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final}
+%\bibitem{spdx}
+%The Linux Foundation. \textit{SPDX Specification (v3.01): SBOM Data Format}.  
+%Available at: \url{https://spdx.github.io/spdx-spec/v3.0.1/}
+%\end{thebibliography}
+
+\end{document}

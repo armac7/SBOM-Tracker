@@ -1,0 +1,386 @@
+% CS 455 Software User Manual 
+
+\documentclass[letterpaper,12pt,oneside,listof=totoc]{scrreprt}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{underscore}
+\usepackage[bookmarks=true]{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{
+    bookmarks=false,                                % show bookmarks bar
+    pdftitle={Software User Manual}, % title
+%    pdfauthor={Yiannis Lazarides},                  % author
+%    pdfsubject={TeX and LaTeX},                     % subject of the document
+%    pdfkeywords={TeX, LaTeX, graphics, images},     % list of keywords
+    colorlinks=true,                                % false: boxed links; true: colored links
+    linkcolor=blue,                                 % color of internal links
+    citecolor=black,                                % color of links to bibliography
+    filecolor=black,                                % color of file links
+    urlcolor=black,                                % color of external links
+    linktoc=page                                    % only page is linked
+}%
+
+\def\myversion{1.0}
+
+\date{\today}
+\author{} % suppress warning, do not fill this in
+
+\begin{document}
+
+% we don't use \maketitle because we overide the default title page here
+\begin{titlepage}
+\flushright
+\rule{\textwidth}{5pt}\vskip1cm
+\Huge{SOFTWARE USER MANUAL}\\
+\vspace{1.5cm}
+for\\
+\vspace{1.5cm}
+Software Bill of Materials Management System\\                      %%% UPDATE THE TITLE PAGE TEXT
+\vspace{1.5cm}
+\LARGE{Release 1.0\\}
+\vspace{1.5cm}
+\LARGE{Version \myversion\\}
+\vspace{1.5cm}
+\footnotesize {Prepared by Ryan McDonald, Blake Willis, Kenya Lopez, Audrey Richards, Divine Goshea, Dakota Howard, Josh Bowerman, and Blake Carter\\}
+\vfill
+\rule{\textwidth}{5pt}
+\end{titlepage}
+
+\tableofcontents
+% this will be automatically created from chapters, sections, and subsections
+
+% \listoffigures
+% this will be automatically created from the figure environment
+
+% \listoftables
+% this will be automatically created from the table environment
+
+
+
+\chapter{INTRODUCTION}
+
+\section{Purpose} 
+% Describe what this manual is for and who it is intended for.
+This user manual provides comprehensive instructions for operating the Software Bill of Materials (SBOM) Management System. The manual guides users through all system features, including creating and managing SBOM projects, adding and editing component entries, searching dependencies, exporting data to CSV format, and (for administrators) managing user accounts and viewing activity logs. This document is intended to help users efficiently utilize the system to maintain accurate, up-to-date records of software components and dependencies across multiple projects. The manual translates the system's technical capabilities into step-by-step procedures that enable users to accomplish their SBOM management tasks.
+
+
+\section{Intended Audience}
+% Describe user roles (e.g., beginner, admin, developer).
+This manual is designed for two primary user roles: 
+\begin{itemize}
+\item Standard Users: Development team members, project managers, and software engineers who need to create, maintain, and export Software Bills of Materials for their projects. Standard users should have basic familiarity with web-based applications and understand fundamental software development concepts such as dependencies, version numbers, and software licenses. No advanced technical expertise is required. 
+\item Administrators: Designated system administrators responsible for managing user accounts and monitoring system activity. Administrators require all the capabilities of standard users plus additional privileges for creating and removing user accounts and accessing system activity logs. Administrators should understand user management principles and best security practices.
+\end{itemize}
+Both user types access the system through a standard web browser and authenticate using a username and password.
+
+\section{Scope}
+% Explain what the manual covers and what it does not cover.
+This manual covers all functional aspects of the SBOM Management System accessible through the web-based interface, including:
+\begin{itemize}
+\item User authentication and login procedures
+\item Creating, viewing, editing, and deleting SBOM projects
+\item Managing SBOM component entries (adding, modifying, removing components)
+\item Recording component details: names, version numbers, licenses, sources, and descriptions
+\item Searching for dependencies by name or version
+\item Exporting project data in CSV format
+\item Administrator functions: user account management and activity log access
+\end{itemize}
+\textbf{This manual does NOT cover:}
+\begin{itemize}
+\item System installation, server configuration, or deployment procedures
+\item Data administration or backend maintenance
+\item Software development using the C++ or Witty framework
+\item Network infrastructure or server-level security configuration
+\item Compliance interpretation of SPDX or CycloneDX standards
+\end{itemize}
+For technical implementation details, developers should consult the Software Design Document. For system requirements and specifications, refer to the Software Requirements Specification document.
+
+\chapter{SYSTEM OVERVIEW}
+
+\section{Product Description}
+The Software Bill of Materials web application is a project management software used to assist users in creating, editing, and deleting
+projects that contain software bill of materials, or "SBOM." The web application allows users to create projects then separate bill of materials for the respective projects that contain dependencies, licenses, and component origins for any open source code, external libraries, and other software that will be implemented and used in a project.
+
+% Brief description of the software and its purpose.
+
+\section{Key Features}
+% list primary functions
+\subsection{User Authentication and Authorization}
+    The system shall require users to log in with a valid username and password. 
+    The system shall include at least one administrator account that creates and deletes user accounts.
+    All users shall have equal functionality with the system: Create, view, edit and delete SBOM projects. 
+    Add, modify, and remove SBOM components within a project. 
+    Search for dependencies by name or version. 
+    Export project SBOM data in CSV format. 
+
+\subsection{Project Management}
+    The system shall allow users to create, view, edit and delete projects. 
+    Each project shall include the following information: 
+    \begin{itemize}
+        \item A unique project identifier (ID). 
+        \item Project Title. 
+        \item Detailed project description. 
+        \item Project owner's full name and contact email. 
+    \end{itemize}
+\subsection{SBOM Management}
+    The system shall allow users to add, view, edit, and delete SBOM entries within a project. 
+    Each SBOM entry shall include the following data fields: 
+    \begin{itemize}
+        \item Component name. 
+        \item Version number. 
+        \item License type. 
+        \item Source or origin of component. 
+        \item Component description. 
+    \end{itemize}
+    The system shall record user actions related to SBOM additions, edits and deletions in a log. 
+    The log shall store the user ID, time stamp, action type, and affected SBOM entry. 
+    The log shall be viewable only by administrators. 
+
+\subsection{Dependency Tracking}
+    The system shall allow users to view SBOM details, including each component's name, version number, license type, source, and
+    dependency relationship.
+
+\subsection{Data Export}
+    The system shall allow users to export and individual project's SBOM data in CSV format.
+    The exported CSV shall include project-level data (ID, title, description, contact) followed by associated SBOM entries (dependency,
+    version, license, and origin). 
+
+\subsection{User Activity Tracking}
+    The system shall record the date, time, and user ID (username) for all create, update, and delete operations. 
+    These activity logs shall be accessible only to the administrators.
+
+\subsection{User interface}
+    The system shall provide a web-based interface accessible through a modern web browser.
+    The interface shall be implemented using the Witty framework for C++.
+    The interface shall provide clearly labeled menus and buttons for creating, editing, deleting, searching, and exporting SBOMS.
+    Buttons shall provide visual feedback when clicked and display confirmation or error messages as appropriate.
+    Menus and buttons shall be organized logically to reflect the workflow of project and SBOM management. 
+    The interface shall comply with W3C accessibility standards to ensure usability for all users.
+    All interactive elements shall include labels describing their function. 
+
+
+    
+
+\section{User Roles}
+% admin role and description
+\subsection{Administrator Roles}
+    The administrator account shall have the ability to create and delete user accounts.
+    The administrator account shall have the ability to view a log file that documents all activity related to user involvement including:
+    \begin{itemize}
+        \item User creating, editing, or deleting an SBOM entry 
+        \item User creating, editing, or deleting a project 
+    \end{itemize}
+
+\subsection{User Roles}
+    User roles, which are non-administrator roles shall have the ability to create, view, edit, and delete SBOM projects. Non-administrator roles shall also have the ability to add, modify, and remove SBOM components within a project. 
+    User roles shall also have the ability to search for dependencies by name or version. 
+    Lastly, user roles shall be able to export project SBOM data in a CSV format for viewing. 
+
+\chapter{SYSTEM REQUIREMENTS}
+
+\section{Hardware Requirements}
+% List minimum and recommended specifications.
+
+The minimum and recommended hardware specifications necessary to operate the SBOM Management System are highlighted below. The system is hosted on the University of North Alabama's CS server. End users access the application through a modern web browser, which means that hardware requirements apply primarily to client systems.
+
+\subsection{Minimum Hardware Requirements (Client Systems)}
+\begin{itemize}
+    \item Processor: Dual-core CPU (2.0 GHz or higher)
+    \item Memory: 4 GB RAM
+    \item Storage: 200 MB free space for browser caching
+    \item Display: 1280$\times$720 resolution
+    \item Network: Stable internet connection (5 Mbps or higher)
+\end{itemize}
+
+\subsection{Recommended Hardware Requirements (Client Systems)}
+\begin{itemize}
+    \item Processor: Quad-core CPU (3.0 GHz or higher)
+    \item Memory: 8 GB RAM or higher
+    \item Storage: 500 MB free storage
+    \item Display: 1920$\times$1080 (Full HD)
+    \item Network: Broadband connection (10+ Mbps)
+\end{itemize}
+
+\subsection{Server Hardware Requirements (Hosting Environment)}
+The hosting server should meet the following requirements in order to be up to the listed requirements of the SRS for the System:
+
+\begin{itemize}
+    \item Processor: Modern multi-core server-grade CPU
+    \item Memory: Minimum 16 GB RAM
+    \item Storage: SSD recommended for responsiveness; sufficient space for logs and SBOM data
+    \item Network: High-speed, low-latency network connection to support concurrent user sessions
+    \item Operating Environment: Linux server capable of running C++ applications using the Wt (WebToolKit) framework
+\end{itemize}
+
+\section{Software Requirements}
+% List supported OS, browsers 
+The following are the operating systems, browsers, and server-side software that are supported and needed to operate the SBOM Management System.
+
+\subsection{Supported Client Operating Systems}
+Since the SBOM Management System is accessed via browser, it is platform independent. The following systems are supported:
+
+\begin{itemize}
+    \item Windows 10 or later
+    \item macOS 11 (Big Sur) or later
+    \item Linux distributions (Ubuntu, Fedora, Arch, Debian)
+    \item ChromeOS (modern builds)
+    \item Any system that can access a modern browser.
+\end{itemize}
+
+\subsection{Supported Web Browsers}
+The web interface is accessible through any modern standards-compliant browser. The following browsers are officially supported:
+
+\begin{itemize}
+    \item Google Chrome (latest stable version)
+    \item Mozilla Firefox (latest stable version)
+    \item Microsoft Edge (Chromium-based)
+    \item Apple Safari (latest version)
+\end{itemize}
+
+Browsers must have:
+\begin{itemize}
+    \item JavaScript enabled
+    \item Cookies enabled (for session authentication)
+\end{itemize}
+
+\subsection{Server-Side Software Requirements}
+Server-side dependencies required to run the SBOM Management System include:
+
+\begin{itemize}
+    \item Programming Language: C++
+    \item Web Framework: Wt (WebToolKit)
+    \item Operating System: Linux environment on the UNA CS server
+\end{itemize}
+
+\chapter{USING THE SOFTWARE}
+
+\section{Getting Started}
+% Explain how to start the system
+% Explain how to sign in
+To run the Witty Application build the repository using the make command. The system will build and deploy the application on the CS server. Upon navigating to the url, the system will display a screen for the user to login. 
+
+\section{User Interface Overview}
+% Brief descritpions of major screens
+\begin{enumerate}
+\item Login screen - user authentication 
+\item User Screen - shows all features available to users 
+\item Project Screen - shows all user projects and operations 
+\item SBOM Screen - shows all user SBOMs and operations
+\item Admin Screen - shows all admin features which includes user features 
+\end{enumerate}
+
+\section{Main Features}
+%Feature Name
+% Explain how to use each feature with steps:
+% 1. Select option.
+% 2. Enter data.
+% 3. Click save.
+
+\subsection{Creating a project or SBOM: }
+\begin{enumerate}
+\item Click create
+\item Enter relevant information
+\item Click save 
+\end{enumerate}
+
+\subsection{Editing a project or SBOM: }
+\begin{enumerate}
+\item Click edit
+\item Edit information
+\item Click save
+\end{enumerate}
+
+\subsection{Deleting a project or SBOM: }
+\begin{enumerate}
+\item Click delete 
+\item Enter info for SBOM or project to delete
+\item Click OK
+\end{enumerate}
+
+\section{Common Tasks}
+% list step-by-step guides for frequent actions
+\subsection{Typical Use Case: }
+\begin{enumerate}
+\item User authenticates 
+\item User chooses to create a project
+\item User adds SBOM(s) to a project
+\item User creates another project
+\item User adds SBOM(s) to new project
+\item User edits a project
+\item User creates a new project
+\item User deletes that new project
+\item User closes 
+\item User logs back in and resumes session 
+\end{enumerate}
+
+\chapter{SECURITY}
+\section{Security Policies}
+% expalin password policies
+% user permissions
+
+The SBOM Management System includes multiple security policies governing authentication, user permissions, password standards, and data protection. These policies ensure secure use of the system and compliance with industry standards.
+
+\subsection{Password Policies}
+Passwords must adhere to the following requirements:
+
+\begin{itemize}
+    \item Minimum length of 8 to 12 characters.
+    \item Must contain uppercase letters, lowercase letters, numbers, and symbols.
+    \item The username or email address must not match.
+    \item Passwords must not be shared with other users.
+\end{itemize}
+
+\subsection{User Permissions}
+
+Two user roles are supported within the system: \textbf{Administrator} and \textbf{User}.
+
+\subsubsection{Administrator Permissions}
+Administrators possess elevated privileges, including:
+\begin{itemize}
+    \item Creating new user accounts
+    \item Removing existing user accounts
+    \item Viewing system activity logs
+\end{itemize}
+
+\subsubsection{User Permissions}
+Standard users may:
+\begin{itemize}
+    \item Create new SBOM projects
+    \item Add, remove, and edit SBOM entries
+    \item View and search for project dependencies
+    \item Export project SBOM data in CSV format
+\end{itemize}
+
+\subsection{Access Control Policies}
+The system enforces strict access control measures:
+
+\begin{itemize}
+    \item All users must authenticate before accessing system functions.
+    \item Users may only view or modify their own SBOM projects.
+    \item Activity logs are available exclusively to administrators.
+    \item Incomplete or invalid input is rejected to prevent unsafe operations.
+\end{itemize}
+
+\subsection{Input Validation and Error Handling}
+
+\begin{itemize}
+    \item All user input is validated and sanitized to prevent injection attacks or unsafe operations.
+    \item Errors are presented in clear and user-friendly language.
+    \item The server handles unexpected behavior without exposing the details of the internal system.
+\end{itemize}
+
+\subsection{Compliance Policies}
+
+The system adheres to the following mandatory standards:
+
+\begin{itemize}
+    \item SEI CERT C++ Secure Coding Standard
+    \item NIST SP~800-53 (security and privacy controls)
+    \item NIST SP~800-63B (authentication and identity management)
+    \item SPDX Specification 3.01
+    \item CycloneDX Specification 1.4 or later
+    \item RFC~4180 for CSV formatting
+\end{itemize}
+
+\end{document}

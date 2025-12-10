@@ -1,0 +1,147 @@
+Name ,Date,Hours ,What was worked on
+Audrey,10/6/2025,2,Worked on requirements
+,7-Oct,2,Worked on requirements
+,10/11/2025,2,worked on SRS 
+,10/14/2025,1,worked on SRS 
+,28-Oct,1,worked on SRS 
+,2-Nov,2,worked on SDD
+,4-Nov,1,worked on SDD
+,10-Nov,2,admin implementation
+,11-Nov,1,first admin commit - .h file
+,13-Nov,2,"write out each.txt file and the requirements for each. How to implement .txt files, share with group"
+,14-Nov,2,admin.cpp file
+,15-Nov,1,admin class commit
+,16-Nov,1,admin implementation with .txt files
+,17-Nov,1,changed admin to match user
+,19-Nov,2,learn mutext and implement in admin
+,20-Nov,2,implement inheritance with user
+,24-Nov,2,"test admin - driver, unit_test"
+,25-Nov,2,"finalize admin component, makefile"
+,28-Nov,1,made a todo list for the group and what we needed to do to complete the project
+,3-Dec,2,"unit test mark down template, making commits"
+,4-Dec,4,testing documentation and software user manual
+,6-Dec,2,"software user manual, merging to main"
+,,,
+Ryan,10/4/2025,1,Organized and attended first preliminary meeting with some team members.
+,10/6/2025,2.5,"Organized and attended first meeting (requirements meeting) with team. Set up the agenda, scheduled the room, organized the time."
+,10/7/2025,1.5,Worked on and finished sections 1.1 and 1.3 of the SBOM SRS.
+,10/8/2025,0.5,Recieved the other team members SRS portions and compiled them into one unified document.
+,10/13/2025,1.5,Revised 1.1 and 1.3 of SRS according to Dr. Jerkins critiques.
+,10/15/2025,0.5,Recieved the other team members SRS portions and compiled them into one unified document.
+,10/20/2025,3,"Organized and attended meeting regarding standard adoption, coding guidelines, etc."
+,10/28/2025,0.5,Recieved the other team members SRS portions and compiled them into one unified document.
+,11/3/2025,0.5,Attempted to organize meeting for working on the SDD as a group in person (fell through).
+,11/5/2025,0.5,Recieved the other team members SDD portions and compiled them into one unified document.
+,11/10/2025,5,"Organized and attended  meeting with team regarding the SDD, psuedocode, and software architecture."
+,,,Helped restructure the psuedocode created by Divine (who did great work) into what became the final form for the software architecture.
+,,,Created a class diagram for the backend (model) and designed the flow of information from one part to the next.
+,11/11/2025,3,"Spent considerable time going over the architecture to ensure proper functionality, modeling it out digitally, and paper testing it."
+,11/15/2025,3,Met with Audrey to discuss how our code (hers being Admin and mine being User) integrated together.
+,,,"Pair programmed for several hours, working on User.h/.cpp and Admin.h/.cpp. Uploaded to fork branch on Gitea."
+,11/15/2025,4,Worked more on User.cpp.
+,11/20/2025,3,Worked on user.cpp and user.h to ensure proper interfacing with the Project and SBOM components. Added File Mutex.
+,11/23/2025,6,"Finished up first working version of User component. Designed tests, performed static analysis, and pushed to Gitea."
+,12/1/2025,4,"Updated makefiles for integration testing for User, Project, and SBOM components."
+,,,"Revised parts of user.cpp for better testing, debugging, and ensuring requirements were met regarding file data layout for view team use."
+,,,
+Dakota,11/7/2025,2,Start Log component header file
+,11/10/2025,2,Finish up log component header file
+,11/13/2025,3,Log component implementation
+,11/14/2025,3,Log component implementation and testing
+,11/15/2025,4,Log component implementation and testing
+,11/16/2025,3,Finalize log component to push to repo
+,11/18/2025,1,"Finalized log component, pushed to repo with comments and corrections"
+,11/18/2025,3,Wrote small user text file functionality 
+,11/19/2025,3,Testing mutex functionality with threads
+,11/28/2025,2,Had to rework log.h and log.cpp to finalize
+,12/2/2025,2,Worked on final model team program to implement log functionality to user.h
+,,,
+,,,
+Divine,,2,Requirments meeting and ci/cd
+,10/7/2025,2,Working on SRS
+,10/11/2025,4,Drafting model architecture for SDD
+,10/20/2025,2.5,Initial commits for sbom and project components
+,11/7/2025,3,Revising model and 
+,11/10/2025,4,Revising sbom and project components
+,11/14/2025,1,Changed SBOM from class to struct
+,11/15/2025,4,Alligning sbom and projects with requirements and improving methods
+,11/17/2025,2,Improving sbom and project components
+,11/19/2025,2.5,Improving sbom and project components adding comments removing bad tests
+,11/20/2025,3,Working on test driver for model team
+,11/22/2025,,
+,24-Nov,2,finalizing unit tests
+,25-Nov,2,Reviewing and merging pull requests
+,1-Dec,4,Finishing unit tests makefile was giving 
+,3-Dec,8,"Adding unit tests, cleaning up the repository, "
+,4-Dec,4,"Running unit tests, checking for requiremnts compatibility, "
+,6-Dec,4,Adding documents to the sdl 
+,,,
+Kenya,,2,Worked on requirements
+,,2,Worked on requirements
+,,2,worked on SRS 
+,10/6/2025,1,worked on SRS 
+,7-Oct,1,worked on SRS 
+,10/11/2025,2,worked on SDD
+,10/14/2025,1,worked on SDD
+,28-Oct,2,header file for LoginView.h and LoginView.cpp
+,2-Nov,5,"Almost complete LoginView.cpp, Created Authenticate class .h and .cpp / tested and pushed to repo"
+,4-Nov,6,Completion of LoginView.h/.cpp and Authenticaion.h/.cppa and connected skeleton with Blake W. code
+,15-Nov,1,Created a template of all the screens that would be needed for view team 
+,11/17/2025,4,Completed/connected skeleton of all screens (some provided by other teamates) and ready to incorporate model team classes
+,11/20/2025,5,Integrated Model folder (classes) with view folder (Login and Project dashboard (both screens for user and admin))
+,11/21/2025,2,Added a style.css (all screens)  and unit testing for Login and Project Dashboard 
+,11/27/2025,0.5,Created a layout of all the screens and how they all connect and provided to view team 
+,12/2/2025,1,inserted the style.css to view 
+,12/3/2025,1,upstream/ updated all of model classes for view
+,12/21/2025,3,"I added header comment to all files, all view files follow mozilla code style and updated branch "
+,12/1/2025,,
+,12/3/2025,,
+,12/8/2025,,
+,,,
+Blake C,10/15/2025,2,Worked On Section 4 of SRS document
+,10/27/2025,1,SRS Revisions
+,11/8/2025,2,Worked on traceability matrix section of design doc
+,11/18/2025,2,Worked on some small bug fixes
+,11/21/2025,2,Created Add Project Screen skeleton
+,11/23/2025,2,General bug fixes
+,12/1/2025,3,Created Add User View screen and gave functionality to admin user view
+,12/2/2025,1,Wokred on adding some functionality to add project view
+,12/3/2025,2,Worked on more bug fixes for user screens and adding validation
+,12/4/2025,3,Created all unit test files for view and the main function to run them
+,10/5/2025,1,Logged all unit test results
+,10/6/2025,1,Wokred on portion of the traceability matrix slides
+,,,
+,,,
+Blake W,10/14/2025,1.25,Worked on my sections of the SRS document
+,10/28/2025,0.5,Making revisions to my sections of the SRS document
+,10/29/2025,0.5,Making final revisions to the SRS document
+,11/7/2025,0.75,Design document work
+,11/10/2025,1.25,Putting all parts of the design document together and trying to figure out how the code will work
+,11/13/2025,1.5,Figuring out how Wt works
+,11/14/2025,1.25,Figuring out how the screens will work together
+,11/17/2025,2.5,Setting up project dashboard screen
+,11/18/2025,1.5,Finishing up the project dashboard
+,11/19/2025,2.5,Implementing other screens
+,11/20/2025,1.5,Fixing linking issues between screens
+,11/24/2025,1.75,Made changes to meet design document requirements
+,12/2/2025,4.5,Added add component and edit SBOM
+,12/3/2025,4,Finished integration of add/edit SBOM by fixing issues and fixing other minor issues
+,12/4/2025,1.25,Trying to get Wt to work
+,12/5/2025,1.5,Brief integration testing and added search functionality
+,12/6/2025,1.75,Integration testing and bug fixes
+,,,
+,,,
+Josh,11/11/2025,2,Worked on Login Screen
+,11/21/2025,1.5,Integrating all new files and getting them compiled togethr
+,11/26/2025,1,Changes projectdashboard to hold onto the role of the user so when adding a project the admins log buttons stay (bc returned as an admin)
+,12/1/2025,1,Adding new features to ProjectDashboard so admin has a serach button for searching through projects
+,12/2/2025,1.5,Added the log functionality to the admins so they can check the log of who does what
+,12/4/2025,3,Integrating new files/Integration Testing
+,12/5/2025,5,Integrating the log component wiht the most recent code && styele sheet
+,12/6/2025,2,Integration testing 
+,12/7/2025,2,Integration testing fixes and completion
+,12/8/2025,1,Team checking and accepting pull request
+,11/1-10/2025,3,SRS and SDD
+,,,
+,,,
+,,,

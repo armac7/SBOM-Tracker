@@ -1,0 +1,14 @@
+sb001,001,React,18.2.0,MIT,npm,JS UI library
+sb002,001,Express,4.18.0,MIT,npm,Node web framework
+sb003,001,Lodash,4.17.21,MIT,npm,Utility functions
+sb004,002,OpenSSL,3.0.1,Apache-2.0,GitHub,Cryptography library
+sb005,002,SQLite,3.46.0,PublicDomain,sqlite.org,Embedded database
+sb006,002,Boost.Asio,1.83.0,Boost,GitHub,Networking library
+sb007,003,Retrofit,2.9.0,Apache-2.0,Maven,Android networking
+sb008,003,RoomDB,2.5.2,Apache-2.0,Maven,Android local storage
+sb009,004,SpringBoot,3.0.5,Apache-2.0,Maven,Java backend framework
+sb010,004,Thymeleaf,3.1.2,Apache-2.0,Maven,Template engine
+sb011,005,SDL2,2.28.4,Zlib,libsdl.org,Game development library
+sb012,005,GLM,0.9.9.8,MIT,GitHub,Math for graphics
+sb013,006,FastAPI,0.110.0,MIT,PyPI,Python web framework
+sb014,006,Pydantic,2.8.0,MIT,PyPI,Data validation

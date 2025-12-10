@@ -1,0 +1,6 @@
+admin,001,Finance Tracker,A budgeting app for families
+admin,002,Log Analyzer,System log analytics and metrics
+kenya,003,Security Scanner,Finds software vulnerabilities
+kenya,004,Portfolio Website,A personal CS portfolio
+audrey,005,Mobile App,An Android productivity app
+divine,006,Web Portal,A university web portal redesign

@@ -1,0 +1,156 @@
+# Makefile for View Integration Tests
+
+
+# Compiler and flags
+CXX = c++
+CXXFLAGS = -std=c++17 -Wall -Wextra -g -I../src
+LDFLAGS = -pthread
+
+# Directories
+MODEL_DIR = ../src/model
+
+# Test executables (Tests 3 and 5 removed)
+TESTS = authentication_test \
+        dashboardLoading_test \
+        add_edit_SBOM_test \
+        log_system_test \
+        delete_project_test \
+        user_access_test \
+        export_csv_test \
+        session_persistence_test
+
+# Default target: build all tests
+all: $(TESTS)
+
+# Test 1: Authentication
+authentication_test: authentication_test.o Authentication.o
+	$(CXX) $(CXXFLAGS) authentication_test.o Authentication.o -o authentication_test $(LDFLAGS)
+
+# Test 2: Dashboard
+dashboardLoading_test: dashboardLoading_test.o user.o project.o SBOM.o
+	$(CXX) $(CXXFLAGS) dashboardLoading_test.o user.o project.o SBOM.o -o dashboardLoading_test $(LDFLAGS)
+
+# Test 3: Add/Edit SBOM
+add_edit_SBOM_test: add_edit_SBOM_test.o user.o project.o SBOM.o
+	$(CXX) $(CXXFLAGS) add_edit_SBOM_test.o user.o project.o SBOM.o -o add_edit_SBOM_test $(LDFLAGS)
+
+# Test 4: Logging
+log_system_test: log_system_test.o admin.o user.o log.o project.o SBOM.o
+	$(CXX) $(CXXFLAGS) log_system_test.o admin.o user.o log.o project.o SBOM.o -o log_system_test $(LDFLAGS)
+
+# Test 5: Cascade Delete
+delete_project_test: delete_project_test.o user.o project.o SBOM.o
+	$(CXX) $(CXXFLAGS) delete_project_test.o user.o project.o SBOM.o -o delete_project_test $(LDFLAGS)
+
+# Test 6: Multi-User
+user_access_test: user_access_test.o user.o project.o SBOM.o
+	$(CXX) $(CXXFLAGS) user_access_test.o user.o project.o SBOM.o -o user_access_test $(LDFLAGS)
+
+# Test 7: Export
+export_csv_test: export_csv_test.o user.o project.o SBOM.o
+	$(CXX) $(CXXFLAGS) export_csv_test.o user.o project.o SBOM.o -o export_csv_test $(LDFLAGS)
+
+# Test 8: Session
+session_persistence_test: session_persistence_test.o Authentication.o user.o project.o SBOM.o
+	$(CXX) $(CXXFLAGS) session_persistence_test.o Authentication.o user.o project.o SBOM.o -o session_persistence_test $(LDFLAGS)
+
+# Compile test source files
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+# Compile model source files (compile to current directory for simplicity)
+Authentication.o: $(MODEL_DIR)/Authentication.cpp
+	$(CXX) $(CXXFLAGS) -c $(MODEL_DIR)/Authentication.cpp
+
+admin.o: $(MODEL_DIR)/admin.cpp
+	$(CXX) $(CXXFLAGS) -c $(MODEL_DIR)/admin.cpp
+
+user.o: $(MODEL_DIR)/user.cpp
+	$(CXX) $(CXXFLAGS) -c $(MODEL_DIR)/user.cpp
+
+project.o: $(MODEL_DIR)/project.cpp
+	$(CXX) $(CXXFLAGS) -c $(MODEL_DIR)/project.cpp
+
+SBOM.o: $(MODEL_DIR)/SBOM.cpp
+	$(CXX) $(CXXFLAGS) -c $(MODEL_DIR)/SBOM.cpp
+
+log.o: $(MODEL_DIR)/log.cpp
+	$(CXX) $(CXXFLAGS) -c $(MODEL_DIR)/log.cpp
+
+# Run all tests
+test: all
+	@echo ""
+	@echo "╔════════════════════════════════════════════════════════╗"
+	@echo "║       RUNNING INTEGRATION TESTS (8 Tests)              ║"
+	@echo "╚════════════════════════════════════════════════════════╝"
+	@echo ""
+	@./authentication_test
+	@./dashboardLoading_test
+	@./add_edit_SBOM_test
+	@./log_system_test
+	@./delete_project_test
+	@./user_access_test
+	@./export_csv_test
+	@./session_persistence_test
+	@echo ""
+	@echo "╔════════════════════════════════════════════════════════╗"
+	@echo "║  ✓ ALL INTEGRATION TESTS COMPLETED                     ║"
+	@echo "╚════════════════════════════════════════════════════════╝"
+	@echo ""
+
+# Run individual tests
+test1: authentication_test
+	@./authentication_test
+
+test2: dashboardLoading_test
+	@./dashboardLoading_test
+
+test3: add_edit_SBOM_test
+	@./add_edit_SBOM_test
+
+test4: log_system_test
+	@./log_system_test
+
+test5: delete_project_test
+	@./delete_project_test
+
+test6: user_access_test
+	@./user_access_test
+
+test7: export_csv_test
+	@./export_csv_test
+
+test8: session_persistence_test
+	@./session_persistence_test
+
+# Clean build artifacts
+clean:
+	rm -f $(TESTS) *.o
+	rm -f $(MODEL_DIR)/*.o
+	rm -f users.txt projects.txt sboms.txt logs.txt
+	rm -f *.csv
+
+# Clean everything including test data files
+distclean: clean
+	rm -f P*.csv
+
+# Help target
+help:
+	@echo "Available targets:"
+	@echo "  make          - Build all tests (8 tests)"
+	@echo "  make all      - Build all tests"
+	@echo "  make test     - Build and run all tests"
+	@echo "  make test1    - Run test 1 (Authentication)"
+	@echo "  make test2    - Run test 2 (Dashboard)"
+	@echo "  make test3    - Run test 3 (Add/Edit SBOM)"
+	@echo "  make test4    - Run test 4 (Logging)"
+	@echo "  make test5    - Run test 5 (Cascade Delete)"
+	@echo "  make test6    - Run test 6 (Multi-User)"
+	@echo "  make test7    - Run test 7 (Export)"
+	@echo "  make test8    - Run test 8 (Session)"
+	@echo "  make clean    - Remove built files and test data"
+	@echo "  make distclean- Remove all generated files"
+	@echo "  make help     - Show this help message"
+	@echo ""
+
+.PHONY: all test test1 test2 test4 test6 test7 test8 test9 test10 clean distclean help

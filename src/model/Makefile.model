@@ -1,0 +1,43 @@
+# aurich, 11 / 24 / 2025
+# This makefile compiles the components and tests the functionality of the 
+#    admin component
+CXX = c++
+CXXFLAGS = -Wall -std=c++20
+
+PROG = test_admin
+SRCS = admin_test.cpp admin.cpp user.cpp project.cpp SBOM.cpp log.cpp
+OBJS = admin_test.o admin.o user.o project.o SBOM.o log.o
+
+.PHONY: all clean clear_DB
+
+all: $(PROG)
+
+$(PROG): $(OBJS) 
+	$(CXX) $(CXXFLAGS) -o $@ $(OBJS)
+
+admin_test.o: admin_test.cpp admin.h user.h
+	$(CXX) $(CXXFLAGS) -c admin_test.cpp
+
+admin.o: admin.cpp admin.h user.h log.h
+	$(CXX) $(CXXFLAGS) -c admin.cpp
+
+user.o: user.cpp user.h project.h SBOM.h
+	$(CXX) $(CXXFLAGS) -c user.cpp
+
+project.o: project.cpp project.h SBOM.h
+	$(CXX) $(CXXFLAGS) -c project.cpp
+
+SBOM.o: SBOM.cpp SBOM.h
+	$(CXX) $(CXXFLAGS) -c SBOM.cpp
+
+log.o: log.cpp log.h
+	$(CXX) $(CXXFLAGS) -c log.cpp
+
+clear_DB:
+	> model/users.txt
+	> model/logs.txt
+	> model/projects.txt
+	> model/sboms.txt
+
+clean: 
+	rm -f $(PROG) $(OBJS)
